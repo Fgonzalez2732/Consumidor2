@@ -1,0 +1,18 @@
+FOTOS DEL SITIO
+===============
+Aquí van las fotos grandes (hero, banners, retos). Nombres que usa la página:
+
+  hero.jpg   ← https://unsplash.com/photos/ (id photo-1744060204728-f68e434a3edf)
+  entrenamiento.jpg   ← https://unsplash.com/photos/ (id photo-1639660299469-9e9279364c97)
+  retos.jpg   ← https://unsplash.com/photos/ (id photo-1740226174906-7ada0fda7d96)
+  comunidad.jpg   ← https://unsplash.com/photos/ (id photo-1762169794874-aedbe2be0771)
+  recompensas.jpg   ← https://unsplash.com/photos/ (id photo-1740226174487-90feffd82dda)
+  app.jpg   ← https://unsplash.com/photos/ (id photo-1532384748853-8f54a8f476e2)
+  banner.jpg   ← https://unsplash.com/photos/ (id photo-1590333748338-d629e4564ad9)
+  mateo.jpg   ← https://unsplash.com/photos/ (id photo-1654130491481-dc83a0a05e4e)
+
+Para llenarla automáticamente: doble clic en DESCARGAR_FOTOS_WINDOWS.bat (o DESCARGAR_FOTOS_MAC.command en Mac).
+Si esta carpeta está vacía, la página carga las mismas fotos desde Unsplash por internet, así que igual se ven.
+También puedes poner tus propias fotos con esos mismos nombres.
+
+Licencia: Unsplash License (uso gratuito).

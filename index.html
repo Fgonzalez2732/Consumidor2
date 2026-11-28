@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nike Pulse+ · Entrena. Vuelve. Repite.</title>
+<meta name="description" content="Nike Pulse+ — concepto académico de súper app que conecta entrenamiento, retos, comunidad, productos y recompensas con IA.">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/shop.css">
+<script>
+  /* Fotos: primero la copia local (assets/img/fotos), si no existe se usa la de Unsplash; si tampoco, se quita. */
+  window.imgFallback = function (img) {
+    var r = img.getAttribute('data-remote');
+    if (r && img.src.indexOf('unsplash') === -1) { img.src = r; } else { img.remove(); }
+  };
+</script>
+</head>
+<body>
+
+<div class="cursor" aria-hidden="true"></div>
+
+<!-- ============ BARRA SUPERIOR ============ -->
+<div class="topbar">
+  <span data-i18n="top.left">Proyecto académico · Consumidor Digital · EBC</span>
+  <nav>
+    <a href="#tienda" data-i18n="top.ship">Envío gratis desde $1,499</a><span>|</span>
+    <a href="#journey" data-i18n="top.team">Equipo</a><span>|</span>
+    <a href="#" data-open-chat data-i18n="top.help">Ayuda</a>
+  </nav>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a href="#top" class="logo" aria-label="Nike Pulse+">
+    <span class="wm">NIKE</span><span class="wm2">PULSE<b>+</b></span>
+  </a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#ecosistema" data-i18n="nav.eco">Ecosistema</a>
+    <a href="#ia" data-i18n="nav.ai">IA</a>
+    <a href="#rutina" data-i18n="nav.routine">Rutina</a>
+    <a href="#retos" data-i18n="nav.challenges">Retos</a>
+    <a href="#tienda" data-i18n="nav.shop">Tienda</a>
+    <a href="#datos" data-i18n="nav.data">Datos</a>
+  </nav>
+  <div class="nav-right">
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button data-lang="es" class="on">ES</button><button data-lang="en">EN</button>
+    </div>
+    <div class="points-pill" title="Pulse Points"><span class="dot"></span><span id="navPoints">0</span> pts</div>
+    <button class="icon-btn" id="cartBtn" aria-label="Carrito">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="btn btn-volt btn-sm" data-open-chat data-i18n="nav.coach">Coach IA</button>
+    <button class="burger" id="burger" aria-label="Menú"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="promo">
+  <b data-i18n="promo.b">Black Friday Pulse+: hasta 25% off</b> <span data-i18n="promo.t">· Cupón extra</span> <code>PULSE10</code> <a href="#tienda" data-i18n="promo.a">Comprar</a>
+</div>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-media">
+    <img src="assets/img/fotos/hero.jpg" data-remote="https://images.unsplash.com/photo-1744060204728-f68e434a3edf?auto=format&fit=crop&w=2000&q=75" alt="" onerror="imgFallback(this)">
+  </div>
+  <canvas id="ecg" class="ecg" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <p class="eyebrow"><span class="live"></span> <span data-i18n="hero.eyebrow">Nike Pulse+ · Súper app</span></p>
+    <h1 class="hero-title">
+      <span class="line"><span data-i18n="hero.l1">ENTRENA.</span></span>
+      <span class="line outline"><span data-i18n="hero.l2">VUELVE.</span></span>
+      <span class="line volt"><span data-i18n="hero.l3">REPITE.</span></span>
+    </h1>
+    <p class="hero-sub" data-i18n="hero.sub">Correr, entrenar, retos, comunidad, productos y recompensas en <strong>una sola app</strong>, con un coach de IA que arma tu rutina en segundos.</p>
+    <div class="hero-cta">
+      <button class="btn btn-white" data-open-chat data-prompt-key="prompt.run20" data-i18n="hero.cta1">Arma mi rutina</button>
+      <a href="#tienda" class="btn btn-ghost-w" data-i18n="hero.cta2">Ver tienda</a>
+    </div>
+    <div class="hero-stats">
+      <div><b class="bpm" id="bpm">128</b><span data-i18n="hero.s1">BPM en vivo</span></div>
+      <div><b>3</b><span data-i18n="hero.s2">ramas de IA</span></div>
+      <div><b>15</b><span data-i18n="hero.s3">productos</span></div>
+    </div>
+  </div>
+  <a href="#problema" class="scroll-hint" aria-label="Scroll">SCROLL<span></span></a>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" data-i18n="marquee">
+    <span>ENTRENAMIENTO</span><i>✦</i><span>RETOS</span><i>✦</i><span>COMUNIDAD</span><i>✦</i><span>PRODUCTOS</span><i>✦</i><span>RECOMPENSAS</span><i>✦</i><span>COACH IA</span><i>✦</i>
+    <span>ENTRENAMIENTO</span><i>✦</i><span>RETOS</span><i>✦</i><span>COMUNIDAD</span><i>✦</i><span>PRODUCTOS</span><i>✦</i><span>RECOMPENSAS</span><i>✦</i><span>COACH IA</span><i>✦</i>
+  </div>
+</div>
+
+<!-- ============ PROBLEMA ============ -->
+<section class="section problem light" id="problema">
+  <div class="wrap two-col">
+    <div>
+      <p class="kicker" data-i18n="prob.k">01 — El problema</p>
+      <h2 class="h2" data-i18n="prob.h">Tres apps.<br>Cero <span class="volt-txt">constancia.</span></h2>
+      <p class="lead" data-i18n="prob.p">Correr en una app, entrenar en otra, comprar en otra. El usuario se dispersa y deja de volver. En nuestra simulación, <strong class="hl">solo 140 de 335 personas</strong> regresaron después de su primer entrenamiento.</p>
+      <button class="btn btn-volt" id="mergeBtn" data-i18n="prob.btn">Unir con Pulse+ ⚡</button>
+    </div>
+    <div class="merge-stage" id="mergeStage">
+      <div class="app-ico a1"><span>🏃</span><small data-i18n="prob.run">Correr</small></div>
+      <div class="app-ico a2"><span>🏋️</span><small data-i18n="prob.train">Entrenar</small></div>
+      <div class="app-ico a3"><span>🛍️</span><small data-i18n="prob.shop">Comprar</small></div>
+      <div class="app-one">
+        <svg viewBox="0 0 48 24"><polyline points="0,12 12,12 16,3 22,21 27,8 31,12 48,12" fill="none" stroke="#0A0A0A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <b>PULSE+</b>
+      </div>
+      <p class="merge-label" id="mergeLabel" data-i18n="prob.label0">Hoy: experiencia fragmentada</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ECOSISTEMA ============ -->
+<section class="section eco light" id="ecosistema">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kicker" data-i18n="eco.k">02 — El valor</p>
+      <h2 class="h2" data-i18n="eco.h">Todo lo que te mueve,<br><span class="volt-txt">conectado.</span></h2></div>
+      <p class="lead" data-i18n="eco.p">Una sola app que conecta entrenamiento, retos, comunidad, productos y recompensas. La meta no es la descarga: es que entrenes y vuelvas.</p>
+    </div>
+    <div class="photo-grid">
+      <a class="pcard big" href="#rutina">
+        <img src="assets/img/fotos/entrenamiento.jpg" data-remote="https://images.unsplash.com/photo-1639660299469-9e9279364c97?auto=format&fit=crop&w=1400&q=75" alt="" loading="lazy" onerror="imgFallback(this)">
+        <div class="pcard-txt"><small data-i18n="eco.c1s">01 · Entrenamiento</small><h3 data-i18n="eco.c1h">Rutinas a tu medida</h3><span class="pill" data-i18n="eco.c1b">Arma la tuya</span></div>
+      </a>
+      <a class="pcard" href="#retos">
+        <img src="assets/img/fotos/retos.jpg" data-remote="https://images.unsplash.com/photo-1740226174906-7ada0fda7d96?auto=format&fit=crop&w=900&q=75" alt="" loading="lazy" onerror="imgFallback(this)">
+        <div class="pcard-txt"><small data-i18n="eco.c2s">02 · Retos</small><h3 data-i18n="eco.c2h">Desafíos semanales</h3><span class="pill" data-i18n="eco.c2b">Unirme</span></div>
+      </a>
+      <a class="pcard" href="#journey">
+        <img src="assets/img/fotos/comunidad.jpg" data-remote="https://images.unsplash.com/photo-1762169794874-aedbe2be0771?auto=format&fit=crop&w=900&q=75" alt="" loading="lazy" onerror="imgFallback(this)">
+        <div class="pcard-txt"><small data-i18n="eco.c3s">03 · Comunidad</small><h3 data-i18n="eco.c3h">Entrena con tu crew</h3><span class="pill" data-i18n="eco.c3b">Conocer</span></div>
+      </a>
+      <a class="pcard" href="#tienda">
+        <img src="assets/img/productos/run-flow.jpg" alt="Pulse Run Flow" loading="lazy">
+        <div class="pcard-txt"><small data-i18n="eco.c4s">04 · Productos</small><h3 data-i18n="eco.c4h">Equipo para lo que haces</h3><span class="pill" data-i18n="eco.c4b">Comprar</span></div>
+      </a>
+      <a class="pcard" href="#retos">
+        <img src="assets/img/fotos/recompensas.jpg" data-remote="https://images.unsplash.com/photo-1740226174487-90feffd82dda?auto=format&fit=crop&w=900&q=75" alt="" loading="lazy" onerror="imgFallback(this)">
+        <div class="pcard-txt"><small data-i18n="eco.c5s">05 · Recompensas</small><h3 data-i18n="eco.c5h">Suma Pulse Points</h3><span class="pill" data-i18n="eco.c5b">Mi nivel</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LA APP ============ -->
+<section class="section app-sec light" id="app">
+  <div class="wrap app-grid">
+    <div class="app-photo">
+      <img src="assets/img/fotos/app.jpg" data-remote="https://images.unsplash.com/photo-1532384748853-8f54a8f476e2?auto=format&fit=crop&w=1400&q=75" alt="" loading="lazy" onerror="imgFallback(this)">
+      <div class="phone-wrap" id="phoneWrap">
+        <div class="phone" id="phone">
+          <div class="notch"></div>
+          <div class="screen">
+            <div class="s-top"><span>9:41</span><span>●●● 5G</span></div>
+            <p class="s-hi" data-i18n="ph.hi">Hola, Mateo 👋</p>
+            <h4 class="s-h" data-i18n="ph.h">Tu día en Pulse+</h4>
+            <div class="ring-card">
+              <svg viewBox="0 0 120 120" class="ring"><circle cx="60" cy="60" r="50" class="ring-bg"/><circle cx="60" cy="60" r="50" class="ring-fg" id="phoneRing"/></svg>
+              <div class="ring-txt"><b id="phoneStreak">0</b><span data-i18n="ph.streak">días de racha</span></div>
+            </div>
+            <div class="s-card volt-card">
+              <small data-i18n="ph.today">COACH IA · PARA HOY</small>
+              <b data-i18n="ph.plan">Carrera 20 min · intervalos</b>
+              <span data-i18n="ph.go">Listo para empezar ▶</span>
+            </div>
+            <div class="s-row">
+              <div class="s-mini"><small data-i18n="ph.ch">RETO</small><b>5K</b><i style="--p:62%"></i></div>
+              <div class="s-mini"><small data-i18n="ph.pts">PUNTOS</small><b id="phonePoints">0</b><i style="--p:30%"></i></div>
+            </div>
+            <div class="s-tab"><span class="on">●</span><span>◐</span><span>✦</span><span>☰</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="app-copy">
+      <p class="kicker" data-i18n="app.k">La app</p>
+      <h2 class="h2" data-i18n="app.h">Tu coach.<br>Tu ritmo.<br><span class="volt-txt">Tu app.</span></h2>
+      <ul class="feat">
+        <li><b data-i18n="app.f1b">Coach con IA generativa</b><span data-i18n="app.f1">Le dices cuánto tiempo tienes y qué quieres lograr. Él arma el plan.</span></li>
+        <li><b data-i18n="app.f2b">Recomendaciones que sí sirven</b><span data-i18n="app.f2">Machine learning para sugerir el reto correcto en el momento correcto.</span></li>
+        <li><b data-i18n="app.f3b">Postura en tiempo real</b><span data-i18n="app.f3">La cámara te corrige como un entrenador personal, sin salir de tu celular.</span></li>
+        <li><b data-i18n="app.f4b">Tienda conectada</b><span data-i18n="app.f4">Compra el equipo que de verdad usas y paga parte con tus Pulse Points.</span></li>
+      </ul>
+      <button class="btn btn-volt" data-open-chat data-prompt-key="prompt.what" data-i18n="app.btn">Conocer al Coach</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BANNER ============ -->
+<section class="banner">
+  <img src="assets/img/fotos/banner.jpg" data-remote="https://images.unsplash.com/photo-1590333748338-d629e4564ad9?auto=format&fit=crop&w=2000&q=75" alt="" loading="lazy" onerror="imgFallback(this)">
+  <div class="banner-txt">
+    <p class="eyebrow-w" data-i18n="ban.k">Con la IA como estrategia</p>
+    <h2 data-i18n="ban.h">NO ES LA DESCARGA.<br>ES QUE VUELVAS.</h2>
+    <a href="#ia" class="btn btn-white" data-i18n="ban.btn">Ver cómo funciona</a>
+  </div>
+</section>
+
+<!-- ============ IA ============ -->
+<section class="section ai" id="ia">
+  <div class="wrap">
+    <p class="kicker" data-i18n="ai.k">03 — La IA como estrategia</p>
+    <h2 class="h2" data-i18n="ai.h">Tres ramas de IA.<br>Una sola misión: <span class="volt-txt">que vuelvas.</span></h2>
+
+    <div class="ai-tabs" role="tablist">
+      <button class="ai-tab active" data-tab="gen" role="tab"><small data-i18n="ai.t1s">IA generativa</small><b data-i18n="ai.t1">Coach virtual</b></button>
+      <button class="ai-tab" data-tab="ml" role="tab"><small>Machine learning</small><b data-i18n="ai.t2">Recomendación</b></button>
+      <button class="ai-tab" data-tab="dl" role="tab"><small>Deep learning</small><b data-i18n="ai.t3">Postura en vivo</b></button>
+    </div>
+
+    <div class="ai-panel active" id="panel-gen">
+      <div class="flow">
+        <div class="flow-step"><small data-i18n="ai.branch">RAMA</small><b data-i18n="ai.t1s">IA generativa</b><p data-i18n="ai.g1">Crea contenido nuevo —texto y planes— a partir de lo que pides.</p></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><small data-i18n="ai.func">FUNCIÓN</small><b data-i18n="ai.g2b">Coach virtual Pulse</b><p data-i18n="ai.g2">Chat que arma rutinas según objetivo, nivel y tiempo.</p></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><small data-i18n="ai.use">UTILIDAD</small><b data-i18n="ai.g3b">Arranque sin fricción</b><p data-i18n="ai.g3">Del registro al primer entreno sin tener que decidir qué hacer.</p></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-metric"><small data-i18n="ai.conv">CONVERSIÓN</small><b>85.5%</b><span data-i18n="ai.convs">registro → 1er entreno</span></div>
+      </div>
+      <div class="demo gen-demo">
+        <p class="demo-label" data-i18n="ai.demo">DEMO EN VIVO — escribe como le hablarías al coach</p>
+        <div class="prompt-row">
+          <input id="genInput" type="text" value="Tengo 20 min y quiero correr" data-i18n-value="prompt.run20b" aria-label="Coach">
+          <button class="btn btn-volt" id="genBtn" data-i18n="ai.gen">Generar</button>
+        </div>
+        <div class="prompt-chips">
+          <button data-gen-key="chip.g1" data-i18n="chip.g1l">15 min fuerza</button>
+          <button data-gen-key="chip.g2" data-i18n="chip.g2l">30 min quemar</button>
+          <button data-gen-key="chip.g3" data-i18n="chip.g3l">10 min core</button>
+          <button data-gen-key="chip.g4" data-i18n="chip.g4l">20 min movilidad</button>
+        </div>
+        <div id="genOut" class="gen-out"></div>
+      </div>
+    </div>
+
+    <div class="ai-panel" id="panel-ml">
+      <div class="flow">
+        <div class="flow-step"><small data-i18n="ai.branch">RAMA</small><b>Machine learning</b><p data-i18n="ai.m1">Aprende patrones de los datos de uso de miles de usuarios.</p></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><small data-i18n="ai.func">FUNCIÓN</small><b data-i18n="ai.m2b">Recomendación inteligente</b><p data-i18n="ai.m2">Sugiere retos, rutinas y productos; detecta quién está por irse.</p></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><small data-i18n="ai.use">UTILIDAD</small><b data-i18n="ai.m3b">Más usuarios regresan</b><p data-i18n="ai.m3">Mensajes oportunos en lugar de notificaciones masivas.</p></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-metric"><small data-i18n="ai.loy">FIDELIZACIÓN</small><b>41.8%</b><span data-i18n="ai.loys">retención hoy</span></div>
+      </div>
+      <div class="demo ml-demo">
+        <div class="ml-controls">
+          <p class="demo-label" data-i18n="ml.sim">SIMULA UN USUARIO</p>
+          <label><span data-i18n="ml.days">Días sin entrenar</span> <output id="dOut">2</output>
+            <input type="range" id="mlDays" min="0" max="14" value="2"></label>
+          <label><span data-i18n="ml.sess">Entrenos este mes</span> <output id="sOut">6</output>
+            <input type="range" id="mlSessions" min="0" max="20" value="6"></label>
+          <label><span data-i18n="ml.fav">Actividad favorita</span>
+            <select id="mlFav"><option value="correr" data-i18n="g.correr">Correr</option><option value="fuerza" data-i18n="g.fuerza">Fuerza</option><option value="core">Core</option><option value="movilidad" data-i18n="g.movilidad">Movilidad</option></select></label>
+        </div>
+        <div class="ml-result">
+          <p class="demo-label" data-i18n="ml.model">MODELO · RIESGO DE ABANDONO</p>
+          <div class="gauge"><div class="gauge-fill" id="gaugeFill"></div><span id="riskTxt"></span></div>
+          <div class="reco" id="recoBox"></div>
+          <p class="fine" id="mlConsent"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ai-panel" id="panel-dl">
+      <div class="flow">
+        <div class="flow-step"><small data-i18n="ai.branch">RAMA</small><b>Deep learning</b><p data-i18n="ai.d1">Redes neuronales que interpretan imagen y movimiento.</p></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><small data-i18n="ai.func">FUNCIÓN</small><b data-i18n="ai.d2b">Corrección de postura</b><p data-i18n="ai.d2">La cámara analiza cada ejercicio y da indicaciones en tiempo real.</p></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><small data-i18n="ai.use">UTILIDAD</small><b data-i18n="ai.d3b">Entreno seguro y guiado</b><p data-i18n="ai.d3">Menos lesiones, más confianza. Como un entrenador personal.</p></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-metric"><small data-i18n="ai.exp">EXPERIENCIA</small><b>NEW</b><span data-i18n="ai.exps">rutinas completadas</span></div>
+      </div>
+      <div class="demo dl-demo">
+        <div class="pose-stage" id="poseStage">
+          <svg viewBox="0 0 300 320" id="poseSvg" aria-label="Pose">
+            <defs><pattern id="scan" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8 L8 0" stroke="rgba(223,255,79,.08)"/></pattern></defs>
+            <rect width="300" height="320" fill="url(#scan)"/>
+            <line x1="20" y1="290" x2="280" y2="290" stroke="#333" stroke-width="2"/>
+            <g id="skeleton" stroke="#DFFF4F" stroke-width="5" stroke-linecap="round" fill="none">
+              <line id="bTorso"/><line id="bThigh"/><line id="bShin"/><line id="bArm"/><line id="bFoot"/>
+            </g>
+            <g id="joints" fill="#0A0A0A" stroke="#DFFF4F" stroke-width="3">
+              <circle id="jHead" r="16"/><circle id="jShoulder" r="6"/><circle id="jHip" r="7"/><circle id="jKnee" r="7"/><circle id="jAnkle" r="6"/><circle id="jHand" r="5"/>
+            </g>
+            <path id="kneeArc" fill="none" stroke="#FF5A1F" stroke-width="2.5"/>
+            <text id="angleTxt" fill="#FF5A1F" font-family="JetBrains Mono" font-size="13"></text>
+            <rect class="scanline" x="0" y="0" width="300" height="3" fill="#DFFF4F" opacity=".35"/>
+          </svg>
+          <div class="pose-off" id="poseOff" data-i18n="dl.off">📷 Cámara desactivada en “Uso responsable”</div>
+        </div>
+        <div class="pose-hud">
+          <p class="demo-label" data-i18n="dl.k">ANÁLISIS EN TIEMPO REAL · SENTADILLA</p>
+          <div class="hud-row"><span data-i18n="dl.knee">Ángulo de rodilla</span><b id="hudKnee">—</b></div>
+          <div class="hud-row"><span data-i18n="dl.depth">Profundidad</span><b id="hudDepth">—</b></div>
+          <div class="hud-row"><span data-i18n="dl.reps">Repeticiones</span><b id="hudReps">0</b></div>
+          <div class="feedback" id="feedback">…</div>
+          <p class="fine" data-i18n="dl.priv">🔒 El video se procesaría en tu celular. Nada sale del dispositivo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RUTINA ============ -->
+<section class="section builder light" id="rutina">
+  <div class="wrap">
+    <p class="kicker" data-i18n="b.k">04 — Pruébalo ahora</p>
+    <h2 class="h2" data-i18n="b.h">Tu rutina en <span class="volt-txt">3 toques.</span></h2>
+    <div class="builder-grid">
+      <div class="builder-form">
+        <div class="opt-group"><p data-i18n="b.q1">¿Cuánto tiempo tienes?</p>
+          <div class="opts" data-key="time"><button data-v="10">10 min</button><button data-v="20" class="on">20 min</button><button data-v="30">30 min</button><button data-v="45">45 min</button></div></div>
+        <div class="opt-group"><p data-i18n="b.q2">¿Qué quieres lograr?</p>
+          <div class="opts" data-key="goal"><button data-v="correr" class="on" data-i18n="g.correr">Correr</button><button data-v="fuerza" data-i18n="g.fuerza">Fuerza</button><button data-v="quemar" data-i18n="g.quemar">Quemar</button><button data-v="core">Core</button><button data-v="movilidad" data-i18n="g.movilidad">Movilidad</button></div></div>
+        <div class="opt-group"><p data-i18n="b.q3">¿Tu nivel?</p>
+          <div class="opts" data-key="level"><button data-v="principiante" class="on" data-i18n="l.principiante">Principiante</button><button data-v="intermedio" data-i18n="l.intermedio">Intermedio</button><button data-v="avanzado" data-i18n="l.avanzado">Avanzado</button></div></div>
+        <button class="btn btn-volt btn-block" id="buildBtn" data-i18n="b.btn">Generar rutina ⚡</button>
+      </div>
+      <div class="builder-out" id="buildOut">
+        <div class="empty-state"><span>⚡</span><p data-i18n="b.empty">Elige tus opciones y genera tu rutina.<br>Después dale <b>Iniciar</b> y entrena aquí mismo con temporizador.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RETOS ============ -->
+<section class="section retos light" id="retos">
+  <div class="wrap">
+    <p class="kicker" data-i18n="r.k">05 — Retos y recompensas</p>
+    <h2 class="h2" data-i18n="r.h">Suma puntos.<br>Sube de <span class="volt-txt">nivel.</span></h2>
+    <div class="level-card">
+      <div class="level-left">
+        <small data-i18n="r.lvl">TU NIVEL</small>
+        <b id="levelName">Bronce</b>
+        <span id="levelNext"></span>
+      </div>
+      <div class="level-bar"><div id="levelFill"></div></div>
+      <div class="level-tiers"><span data-i18n="tier.0">Bronce</span><span><span data-i18n="tier.1">Plata</span> · 300</span><span><span data-i18n="tier.2">Oro</span> · 800</span><span><span data-i18n="tier.3">Élite</span> · 1500</span></div>
+    </div>
+    <p class="fine perk" data-i18n="r.perk">💡 Canjea tus puntos en la tienda: 100 pts = $10 MXN de descuento.</p>
+    <div class="retos-grid" id="retosGrid"></div>
+  </div>
+</section>
+
+<!-- ============ TIENDA ============ -->
+<section class="section shop light" id="tienda">
+  <div class="wrap">
+    <div class="nike-real">
+      <div class="sec-head">
+        <div><p class="kicker" data-i18n="nk.k">06 — Sneakers Nike reales</p>
+        <h2 class="h2" data-i18n="nk.h">Los clásicos.<br><span class="volt-txt">De verdad.</span></h2></div>
+        <p class="lead" data-i18n="nk.p">Modelos reales de Nike con precio de referencia de nike.com/mx. Pulse+ te recomienda el par según cómo entrenas y te lleva directo a la tienda oficial.</p>
+      </div>
+      <div class="nk-grid" id="nkGrid"></div>
+      <p class="fine" data-i18n="nk.note">Precios de referencia consultados en nike.com/mx en noviembre de 2026; pueden cambiar. Fotos reales de Unsplash (licencia libre); algunas son ilustrativas del modelo. La compra se hace en Nike.com.</p>
+    </div>
+
+    <div class="sale-banner">
+      <div>
+        <p class="sale-k" data-i18n="s.flash">⚡ OFERTA RELÁMPAGO</p>
+        <h2 class="sale-h" data-i18n="s.h">Black Friday Pulse+</h2>
+        <p class="sale-p" data-i18n="s.p">Hasta 25% de descuento + cupón <b>PULSE10</b> para 10% extra. Envío gratis desde $1,499.</p>
+      </div>
+      <div class="countdown" id="countdown" aria-label="Countdown">
+        <div><b id="cdH">00</b><span data-i18n="s.hrs">horas</span></div>
+        <div><b id="cdM">00</b><span data-i18n="s.min">min</span></div>
+        <div><b id="cdS">00</b><span data-i18n="s.sec">seg</span></div>
+      </div>
+    </div>
+
+    <div class="sec-head shop-head">
+      <div><p class="kicker" data-i18n="s.k">Colección Pulse+ · concepto</p>
+      <h2 class="h2" data-i18n="s.h2">Equipo según<br>lo que <span class="volt-txt">entrenas.</span></h2></div>
+      <div class="shop-tools">
+        <div class="search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="shopSearch" type="search" placeholder="Buscar" data-i18n-ph="s.search" aria-label="Buscar"></div>
+        <select id="shopSort" aria-label="Ordenar">
+          <option value="rel" data-i18n="s.sort0">Destacados</option>
+          <option value="asc" data-i18n="s.sort1">Precio: menor a mayor</option>
+          <option value="desc" data-i18n="s.sort2">Precio: mayor a menor</option>
+          <option value="off" data-i18n="s.sort3">Mayor descuento</option>
+        </select>
+      </div>
+    </div>
+    <div class="filters" id="filters">
+      <button data-f="all" class="on" data-i18n="cat.all">Todo</button>
+      <button data-f="running" data-i18n="cat.running">Running</button>
+      <button data-f="training" data-i18n="cat.training">Training</button>
+      <button data-f="ropa" data-i18n="cat.ropa">Ropa</button>
+      <button data-f="accesorios" data-i18n="cat.accesorios">Accesorios</button>
+      <button data-f="ofertas" data-i18n="cat.ofertas">🔥 Ofertas</button>
+    </div>
+    <div class="shop-grid" id="shopGrid"></div>
+    <p class="fine" data-i18n="s.note">Productos, imágenes y precios ilustrativos del concepto académico. Demo: no se realizan cobros.</p>
+  </div>
+</section>
+
+<!-- ============ DATOS ============ -->
+<section class="section datos" id="datos">
+  <div class="wrap">
+    <p class="kicker" data-i18n="d.k">07 — Campaña simulada · 30 días</p>
+    <h2 class="h2" data-i18n="d.h">Los números<br><span class="volt-txt">no mienten.</span></h2>
+    <p class="lead" data-i18n="d.p">Simulación académica de 520 visitantes ficticios (octubre 2026). Meta: 300 primeros entrenamientos con máximo $12,000 y CPA ≤ $40. <strong class="hl">Meta cumplida.</strong></p>
+    <div class="kpis">
+      <div class="kpi"><b data-count="520">0</b><span data-i18n="d.v">Visitas</span></div>
+      <div class="kpi"><b data-count="392">0</b><span data-i18n="d.r">Registros</span></div>
+      <div class="kpi"><b data-count="335">0</b><span data-i18n="d.f">Primer entreno</span></div>
+      <div class="kpi"><b data-count="140">0</b><span data-i18n="d.b">Regresaron</span></div>
+      <div class="kpi accent"><b data-count="35.82" data-prefix="$" data-dec="2">0</b><span>CPA</span></div>
+      <div class="kpi"><b data-count="64.4" data-suffix="%" data-dec="1">0</b><span data-i18n="d.c">Conversión</span></div>
+    </div>
+    <div class="charts">
+      <div class="chart-card">
+        <h4 data-i18n="d.journey">Recorrido del usuario</h4>
+        <div class="funnel" id="funnel">
+          <div class="f-row"><span data-i18n="d.s1">Descubrimiento</span><div class="f-bar"><i style="--w:100%"></i></div><b>520 · 100%</b></div>
+          <div class="f-row"><span data-i18n="d.s2">Consideración</span><div class="f-bar"><i style="--w:75.4%"></i></div><b>392 · 75.4%</b></div>
+          <div class="f-row"><span data-i18n="d.s3">Conversión</span><div class="f-bar"><i style="--w:64.4%"></i></div><b>335 · 64.4%</b></div>
+          <div class="f-row drop"><span data-i18n="d.s4">Fidelización</span><div class="f-bar"><i style="--w:26.9%"></i></div><b>140 · 26.9%</b></div>
+        </div>
+        <p class="insight" data-i18n="d.ins1">⚠️ La mayor fuga está después del primer entreno: <b>58% no regresa</b>. Ahí atacan el Coach IA y los retos.</p>
+      </div>
+      <div class="chart-card">
+        <h4 data-i18n="d.vs">SEM vs. Redes sociales</h4>
+        <div class="versus">
+          <div class="vs-col">
+            <small>SEM · $8,400</small>
+            <div class="vs-stat"><span data-i18n="d.v">Visitas</span><b>285</b></div>
+            <div class="vs-stat"><span data-i18n="d.tr">Entrenaron</span><b>205</b></div>
+            <div class="vs-stat"><span data-i18n="d.b">Regresaron</span><b>95</b></div>
+            <div class="vs-stat"><span data-i18n="d.c">Conversión</span><b>71.9%</b></div>
+            <div class="vs-stat hi"><span data-i18n="d.cost">Costo / entreno</span><b>$40.98</b></div>
+          </div>
+          <div class="vs-mid">VS</div>
+          <div class="vs-col">
+            <small data-i18n="d.soc">REDES · $3,600</small>
+            <div class="vs-stat"><span data-i18n="d.v">Visitas</span><b>235</b></div>
+            <div class="vs-stat"><span data-i18n="d.tr">Entrenaron</span><b>130</b></div>
+            <div class="vs-stat"><span data-i18n="d.b">Regresaron</span><b>45</b></div>
+            <div class="vs-stat"><span data-i18n="d.c">Conversión</span><b>55.3%</b></div>
+            <div class="vs-stat hi"><span data-i18n="d.cost">Costo / entreno</span><b>$27.69</b></div>
+          </div>
+        </div>
+        <p class="insight" data-i18n="d.ins2">SEM trae más gente que entrena; redes lo logra más barato. Los dos canales aportan algo distinto.</p>
+      </div>
+    </div>
+    <p class="fine center" data-i18n="d.note">Datos inventados para un ejercicio escolar. No describen resultados reales de Nike.</p>
+  </div>
+</section>
+
+<!-- ============ JOURNEY ============ -->
+<section class="section journey light" id="journey">
+  <div class="wrap">
+    <p class="kicker" data-i18n="j.k">08 — Conoce a Mateo</p>
+    <div class="persona">
+      <div class="persona-card">
+        <img class="persona-img" src="assets/img/fotos/mateo.jpg" data-remote="https://images.unsplash.com/photo-1654130491481-dc83a0a05e4e?auto=format&fit=crop&w=900&q=75" alt="" loading="lazy" onerror="imgFallback(this)">
+        <div class="avatar">M</div>
+        <h3>Mateo Hernández</h3>
+        <p data-i18n="j.p">22 años · CDMX · Entrena varias veces por semana, busca info deportiva y compra desde el celular.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><span>01</span><b data-i18n="j.s1">Descubre</b><p data-i18n="j.s1p">Busca “cómo empezar a entrenar” y ve un anuncio de Pulse+.</p></div>
+        <div class="step"><span>02</span><b data-i18n="j.s2">Considera</b><p data-i18n="j.s2p">Entra a la página, entiende el valor y crea su cuenta.</p></div>
+        <div class="step"><span>03</span><b data-i18n="j.s3">Convierte</b><p data-i18n="j.s3p">El Coach IA le arma 20 min de carrera. Termina su primer entreno.</p></div>
+        <div class="step"><span>04</span><b data-i18n="j.s4">Vuelve</b><p data-i18n="j.s4p">Recibe (con permiso) un reto corto, suma puntos y los canjea en la tienda.</p></div>
+      </div>
+    </div>
+    <div class="team">
+      <p class="kicker" data-i18n="j.team">Equipo del proyecto</p>
+      <div class="team-grid">
+        <div><span>NA</span><b>Nicholas Yael Acosta Jaime</b></div>
+        <div><span>FG</span><b>Fernando González López</b></div>
+        <div><span>TS</span><b>Tanya Fernanda Salgado Cuenca</b></div>
+        <div><span>ZG</span><b>Zyanya Yarethzi García Cruz</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESPONSABLE ============ -->
+<section class="section resp light" id="responsable">
+  <div class="wrap two-col">
+    <div>
+      <p class="kicker" data-i18n="p.k">09 — Uso responsable de la IA</p>
+      <h2 class="h2" data-i18n="p.h">Tú tienes<br>el <span class="volt-txt">control.</span></h2>
+      <p class="lead" data-i18n="p.p">Consentimiento explícito, solo los datos necesarios y el video de la cámara procesado en tu celular. Prueba los controles: el sitio los respeta en vivo.</p>
+    </div>
+    <div class="toggles">
+      <label class="toggle"><input type="checkbox" id="tReco" checked><span class="sw"></span><div><b data-i18n="p.t1">Recomendaciones personalizadas</b><small data-i18n="p.t1s">Machine learning sugiere retos, rutinas y productos.</small></div></label>
+      <label class="toggle"><input type="checkbox" id="tMsg" checked><span class="sw"></span><div><b data-i18n="p.t2">Mensajes de seguimiento</b><small data-i18n="p.t2s">Máximo uno cuando de verdad ayuda.</small></div></label>
+      <label class="toggle"><input type="checkbox" id="tCam" checked><span class="sw"></span><div><b data-i18n="p.t3">Análisis de postura con cámara</b><small data-i18n="p.t3s">Procesado en el dispositivo.</small></div></label>
+      <label class="toggle"><input type="checkbox" id="tData" checked><span class="sw"></span><div><b data-i18n="p.t4">Guardar mi progreso</b><small data-i18n="p.t4s">Se guarda solo en este navegador.</small></div></label>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" id="unete">
+  <img class="cta-img" src="assets/img/fotos/comunidad.jpg" data-remote="https://images.unsplash.com/photo-1762169794874-aedbe2be0771?auto=format&fit=crop&w=2000&q=75" alt="" loading="lazy" onerror="imgFallback(this)">
+  <div class="wrap center">
+    <h2 class="cta-title" data-i18n="c.h">¿LISTO PARA<br><span class="outline">NO PARAR?</span></h2>
+    <form class="join" id="joinForm" novalidate>
+      <input type="email" id="joinEmail" placeholder="tu@correo.com" data-i18n-ph="c.ph" aria-label="Email">
+      <button class="btn btn-volt" type="submit" data-i18n="c.btn">Quiero acceso anticipado</button>
+    </form>
+    <p class="join-msg" id="joinMsg"></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-grid">
+    <div>
+      <a href="#top" class="logo"><span class="wm">NIKE</span><span class="wm2">PULSE<b>+</b></span></a>
+      <p class="fine" data-i18n="f.p">Concepto académico · Consumidor Digital · Escuela Bancaria y Comercial · Docente: Joaquín Miranda Rojas · Noviembre 2026.</p>
+    </div>
+    <div>
+      <p class="foot-h" data-i18n="f.ex">Explora</p>
+      <p class="fine foot-links"><a href="#tienda" data-i18n="nav.shop">Tienda</a><a href="#rutina" data-i18n="nav.routine">Rutina</a><a href="#retos" data-i18n="nav.challenges">Retos</a><a href="#ia" data-i18n="nav.ai">IA</a></p>
+    </div>
+    <div>
+      <p class="foot-h" data-i18n="f.n">Aviso</p>
+      <p class="fine" data-i18n="f.disc">Proyecto escolar sin afiliación oficial con Nike, Inc. Nike es marca de su respectivo dueño. Productos, precios y datos simulados. Fotos: Unsplash.</p>
+      <button class="link-btn" id="resetBtn" data-i18n="f.reset">Reiniciar mi progreso</button>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ CARRITO ============ -->
+<div class="scrim" id="scrim"></div>
+<aside class="cart" id="cart" aria-label="Carrito" aria-hidden="true">
+  <div class="cart-head"><h3 data-i18n="cart.h">Tu carrito</h3><button class="chat-x" id="cartClose" aria-label="Cerrar">✕</button></div>
+  <div class="ship-bar"><p id="shipTxt"></p><div><i id="shipFill"></i></div></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot" id="cartFoot">
+    <div class="coupon"><input id="couponInput" placeholder="Cupón" data-i18n-ph="cart.coupon"><button class="btn btn-ghost btn-sm" id="couponBtn" data-i18n="cart.apply">Aplicar</button></div>
+    <p class="coupon-msg" id="couponMsg"></p>
+    <label class="redeem"><input type="checkbox" id="redeemPts"><span id="redeemTxt"></span></label>
+    <div class="sum" id="cartSum"></div>
+    <button class="btn btn-black btn-block" id="checkoutBtn" data-i18n="cart.pay">Finalizar compra</button>
+    <p class="fine center" data-i18n="cart.demo">Demo académica: no se realizan cobros.</p>
+  </div>
+</aside>
+
+<!-- ============ VISTA RÁPIDA ============ -->
+<div class="modal" id="qv" aria-hidden="true"><div class="modal-box qv-box" id="qvBox"></div></div>
+<div class="modal" id="okModal" aria-hidden="true"><div class="modal-box ok-box" id="okBox"></div></div>
+
+<!-- ============ CHATBOT ============ -->
+<button class="chat-fab" id="chatFab" aria-label="Coach Pulse">
+  <svg viewBox="0 0 48 24"><polyline points="0,12 12,12 16,3 22,21 27,8 31,12 48,12" fill="none" stroke="#0A0A0A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span class="fab-badge" id="fabBadge">1</span>
+</button>
+
+<aside class="chat" id="chat" aria-label="Coach Pulse" aria-hidden="true">
+  <div class="chat-head">
+    <div class="coach-av"><svg viewBox="0 0 48 24"><polyline points="0,12 12,12 16,3 22,21 27,8 31,12 48,12" fill="none" stroke="#0A0A0A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div><b>Coach Pulse</b><small><span class="live"></span> <span data-i18n="chat.online">IA en línea</span></small></div>
+    <button class="chat-x" id="chatClear" title="↺">↺</button>
+    <button class="chat-x" id="chatClose" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="chat-body" id="chatBody" aria-live="polite"></div>
+  <div class="chat-chips" id="chatChips"></div>
+  <form class="chat-input" id="chatForm">
+    <button type="button" class="mic" id="micBtn" title="Voz" hidden>🎙</button>
+    <input type="text" id="chatText" placeholder="Ej.: tengo 20 min y quiero correr" data-i18n-ph="chat.ph" autocomplete="off">
+    <button type="submit" class="send" aria-label="Enviar">➤</button>
+  </form>
+</aside>
+
+<!-- ============ REPRODUCTOR ============ -->
+<div class="player" id="player" aria-hidden="true">
+  <div class="player-inner">
+    <button class="chat-x player-x" id="playerClose" aria-label="Salir">✕</button>
+    <p class="demo-label" id="plPhase"></p>
+    <h3 class="pl-name" id="plName">—</h3>
+    <p class="pl-cue" id="plCue"></p>
+    <div class="pl-ring">
+      <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" class="ring-bg"/><circle cx="100" cy="100" r="88" class="ring-fg" id="plRing"/></svg>
+      <b id="plTime">00:00</b>
+    </div>
+    <p class="pl-next" id="plNext"></p>
+    <div class="pl-progress"><i id="plProg"></i></div>
+    <div class="pl-ctrl">
+      <button class="btn btn-ghost" id="plPrev">⏮</button>
+      <button class="btn btn-volt" id="plPlay"></button>
+      <button class="btn btn-ghost" id="plSkip">⏭</button>
+    </div>
+  </div>
+  <div class="pl-done" id="plDone">
+    <p class="kicker" data-i18n="pl.done">ENTRENAMIENTO COMPLETADO</p>
+    <h3 class="h2" data-i18n="pl.yes">¡Lo lograste!</h3>
+    <p class="lead" id="plDoneTxt"></p>
+    <button class="btn btn-volt" id="plDoneBtn" data-i18n="pl.cont">Seguir</button>
+  </div>
+  <canvas id="confetti"></canvas>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/main.js"></script>
+<script src="js/chatbot.js"></script>
+</body>
+</html>

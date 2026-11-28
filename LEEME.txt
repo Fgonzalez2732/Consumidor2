@@ -1,0 +1,44 @@
+NIKE PULSE+ — Sitio web del concepto de súper app
+==================================================
+Proyecto académico · Consumidor Digital · EBC
+
+ABRIR
+  Doble clic en index.html. No necesita instalar nada.
+  Para subirlo a internet, lee INSTRUCTIVO_GITHUB.txt
+
+QUÉ INCLUYE
+  • Selector de idioma Español / English (se recuerda la elección).
+  • Coach Pulse (chatbot) bilingüe:
+      - arma rutinas por tiempo, objetivo y nivel (pregunta lo que falta)
+      - recomienda productos, muestra ofertas y precios
+      - agrega productos al carrito y aplica cupones
+      - puntos, retos, privacidad, resultados de la campaña, motivación
+      - cambia de idioma ("habla en inglés") y dictado por voz en Chrome
+  • Sneakers Nike REALES: Air Force 1 '07, Pegasus 41, Air Jordan 1 Mid,
+    Air Max 97 y Air Huarache, con fotos reales y precio de referencia de
+    nike.com/mx (nov 2026). El botón lleva a la tienda oficial de Nike.
+  • Colección Pulse+ (concepto) con 15 productos: precios, descuentos, filtros, búsqueda,
+    orden, favoritos, vista rápida con tallas, carrito, envío gratis
+    desde $1,499, cupones (PULSE10, BIENVENIDA), canje de Pulse Points
+    (100 pts = $10) y compra demo con confirmación.
+  • Oferta relámpago con cuenta regresiva.
+  • Reproductor de entrenamiento con temporizador, voz y confeti.
+  • Demos de IA: generativa, machine learning y deep learning (postura).
+  • Retos, niveles (Bronce → Élite) y progreso guardado en el navegador.
+  • Datos de la campaña simulada, Customer Journey de Mateo y equipo.
+  • Controles de "Uso responsable de la IA" que el sitio respeta en vivo.
+
+CARPETAS
+  index.html               la página
+  css/                     diseño (styles.css, shop.css)
+  js/                      i18n (idiomas), engine (rutinas y puntos),
+                           shop (tienda), main (interacciones), chatbot
+  assets/img/productos/    15 imágenes de productos (incluidas)
+  assets/img/fotos/        fotos grandes (se llenan con DESCARGAR_FOTOS_*)
+  assets/img/nike/         fotos de los sneakers Nike (se llenan con DESCARGAR_FOTOS_*)
+
+AVISO
+  Proyecto escolar sin afiliación oficial con Nike, Inc.
+  Productos, imágenes de producto, precios y datos son ilustrativos.
+  Las imágenes de producto son ilustraciones originales del proyecto.
+  Fotos: Unsplash (licencia gratuita). No se realizan cobros reales.
